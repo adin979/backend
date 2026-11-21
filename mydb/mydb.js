@@ -28,6 +28,7 @@ const mydb = {
                     body:JSON.stringify({query:strQuery})
                 })
             }
+            console.log(strQuery)
             let response = await fetchData(this.token)
         try{
             if(response.status===401||response.status===403){

@@ -166,9 +166,9 @@ app.get('/datakk',authenticateToken,(req,res)=>{
         return res.json({success:true,message:`${result.data?Object.keys(result.data).length:0} Data ditampilkan`,data:result.data})
     })
 })
-app.get('/warga/:no_kk',authenticateToken,(req,res)=>{
+app.get('/datakk/:no_kk',authenticateToken,(req,res)=>{
     const {no_kk}=req.params
-    db.query(`SELECT * FROM warga WHERE no_kk = ${no_kk}`,(error,result)=>{
+    db.query(`SELECT * FROM warga WHERE no_kk = '${no_kk}'`,(error,result)=>{
         if(error)return res.status(parseInt(error.status)).json({success:false,error:error.message});
         return res.json({success:true,message:`${Object.keys(result.data).length||0}`,data:result.data})
     })
