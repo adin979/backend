@@ -161,14 +161,14 @@ app.post('/refresh-token',(req,res)=>{
 
 app.get('/datakk',authenticateToken,(req,res)=>{
     const {limit,offset}=req.query
-    db.query(`SELECT * FROM data_kk LIMIT = ${limit} OFFSET = ${offset}`,(error,result)=>{
+    db.query(`SELECT * FROM data_kk LIMIT = ${parseInt(limit)} OFFSET = ${parseInt(offset)}`,(error,result)=>{
         if(error)return res.status(500).json({success:false,error:error.message});
         return res.json({success:true,message:`${result.data?Object.keys(result.data).length:0} Data ditampilkan`,data:result.data})
     })
 })
-app.get('/datakk/:no_kk',authenticateToken,(req,res)=>{
-    const {no_kk}=req.params
-    db.query(`SELECT * FROM warga WHERE no_kk = '${no_kk}'`,(error,result)=>{
+app.get('/warga/kk/:id',authenticateToken,(req,res)=>{
+    const {kk_id}=req.params
+    db.query(`SELECT * FROM warga WHERE kk_id = '${id}'`,(error,result)=>{
         if(error)return res.status(parseInt(error.status)).json({success:false,error:error.message});
         return res.json({success:true,message:`${Object.keys(result.data).length||0}`,data:result.data})
     })
