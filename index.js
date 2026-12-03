@@ -167,8 +167,8 @@ app.get('/datakk',authenticateToken,(req,res)=>{
     })
 })
 app.get('/warga/kk/:id',authenticateToken,(req,res)=>{
-    const {kk_id}=req.params
-    db.query(`SELECT * FROM warga WHERE kk_id = '${id}'`,(error,result)=>{
+    const {id}=req.params
+    db.query(`SELECT * FROM warga WHERE kk_id = ${parseInt(id)}`,(error,result)=>{
         if(error)return res.status(parseInt(error.status)).json({success:false,error:error.message});
         return res.json({success:true,message:`${Object.keys(result.data).length||0}`,data:result.data})
     })
